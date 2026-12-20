@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Resource Index (CBSE &amp; Gujarat Board)</title>
+
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm 10mm 12mm 10mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", "Noto Sans Gujarati", "Shruti", "Times New Roman", Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.38;
+    color: #111;
+    background: #f4f6f9;
+    padding: 12px;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 18px 22px;
+    border: 1.5px solid #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  /* Header */
+  .header-box {
+    border: 2px solid #000;
+    padding: 10px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+    background: #fafafa;
+  }
+
+  .main-title {
+    font-size: 18pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .sub-title {
+    font-size: 10.5pt;
+    font-weight: 600;
+    margin-top: 3px;
+    color: #333;
+  }
+
+  .meta-bar {
+    border-top: 1px solid #000;
+    margin-top: 6px;
+    padding-top: 5px;
+    font-size: 8.6pt;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Interactive Controls (Hidden in Print) */
+  .controls-panel {
+    background: #f1f4f8;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .control-label {
+    font-size: 8.6pt;
+    font-weight: 700;
+    min-width: 68px;
+    color: #222;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 8.6pt;
+    font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid #222;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    background: #e2e6ea;
+  }
+
+  .btn.active {
+    background: #000;
+    color: #fff;
+  }
+
+  .search-wrap {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .search-input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 9.5pt;
+    padding: 6px 12px;
+    border: 1.5px solid #000;
+    border-radius: 3px;
+    outline: none;
+    background: #fff;
+  }
+
+  .search-input:focus {
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12);
+  }
+
+  .stats-badge {
+    font-size: 8.4pt;
+    font-weight: 700;
+    background: #000;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* Subject Blocks */
+  .subject-section {
+    margin-bottom: 16px;
+    border: 1.2px solid #000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .subject-section.hidden {
+    display: none;
+  }
+
+  .subject-header {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 10.2pt;
+    font-weight: 700;
+  }
+
+  .subject-header .code-badge {
+    font-size: 7.8pt;
+    font-weight: 600;
+    background: #333;
+    color: #f1f1f1;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    border: 1px solid #666;
+  }
+
+  .subject-header .faculty {
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #f5f5f5;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+  }
+
+  th, td {
+    border: 1px solid #888;
+    padding: 4px 7px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #ececec;
+    font-weight: 700;
+    text-align: center;
+    color: #000;
+  }
+
+  tr.hidden-row {
+    display: none;
+  }
+
+  tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+  td.col-no {
+    width: 7%;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  td.col-title {
+    width: 47%;
+    font-weight: 500;
+  }
+
+  .gu-title {
+    display: block;
+    font-size: 8.2pt;
+    color: #444;
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  td.col-link {
+    width: 15%;
+    text-align: center;
+  }
+
+  a.file-link {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid #0b4f9c;
+    color: #0b4f9c;
+    background: #eef5fc;
+    transition: all 0.12s;
+  }
+
+  a.file-link:hover {
+    background: #0b4f9c;
+    color: #fff;
+  }
+
+  a.file-link.gseb-en {
+    border-color: #1e6b3a;
+    color: #1e6b3a;
+    background: #edf8f1;
+  }
+
+  a.file-link.gseb-en:hover {
+    background: #1e6b3a;
+    color: #fff;
+  }
+
+  a.file-link.gseb-gu {
+    border-color: #9c4a0b;
+    color: #9c4a0b;
+    background: #fdf3eb;
+  }
+
+  a.file-link.gseb-gu:hover {
+    background: #9c4a0b;
+    color: #fff;
+  }
+
+  .btn-soon {
+    display: inline-block;
+    font-size: 7.6pt;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px dashed #aaa;
+    color: #888;
+    background: #f7f7f7;
+    cursor: default;
+  }
+
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed #666;
+    margin: 10px 0;
+    font-size: 10pt;
+    font-style: italic;
+    color: #444;
+  }
+
+  .footer-box {
+    border-top: 1.5px solid #000;
+    margin-top: 12px;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.6pt;
+    font-weight: 700;
+  }
+
+  /* Mobile Friendly Layout */
+  @media (max-width: 768px) {
+    body { padding: 6px; font-size: 9pt; }
+    .container { padding: 10px; }
+    .main-title { font-size: 13.5pt; }
+    .meta-bar { flex-direction: column; text-align: center; gap: 3px; }
+    .search-wrap { flex-direction: column; align-items: stretch; }
+    .stats-badge { text-align: center; }
+    .subject-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .subject-section { overflow-x: auto; }
+    table { min-width: 560px; }
+    a.file-link, .btn-soon { padding: 4px 8px; font-size: 7.8pt; white-space: nowrap; }
+    .footer-box { flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; width: 100%; }
+    .controls-panel, .no-results { display: none !important; }
+    .subject-section { overflow-x: visible; }
+    table { min-width: auto; }
+    .subject-section.hidden { display: block !important; }
+    tr.hidden-row { display: table-row !important; }
+    a.file-link, .btn-soon { border: none; background: transparent; color: #000; padding: 0; }
+    .subject-header .code-badge { background: transparent; color: #fff; border-color: #aaa; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header-box">
+    <div class="main-title">Digital Resource Index</div>
+    <div class="sub-title">CBSE &amp; Gujarat Board (English &amp; Gujarati Medium) | Class 12 PDF Worksheets</div>
+    <div class="meta-bar">
+      <span>Physics (CBSE: 042 | GSEB: 054) &bull; Chemistry (CBSE: 043 | GSEB: 052) &bull; Maths (CBSE: 041 | GSEB: 050) &bull; Biology (CBSE: 044 | GSEB: 056)</span>
+      <span>Total Chapters: 50</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE FILTER & SEARCH PANEL -->
+  <div class="controls-panel">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search chapter name in English/Gujarati or number (e.g., Optics, શ્રેણિક, 05)..." oninput="applyAllFilters()">
+      <span id="statsBadge" class="stats-badge">Showing: 50 Chapters</span>
+    </div>
+
+    <div class="control-row">
+      <span class="control-label">Subject:</span>
+      <button class="btn subj-btn active" onclick="setSubject('all', this)">All Subjects</button>
+      <button class="btn subj-btn" onclick="setSubject('physics', this)">Physics (14)</button>
+      <button class="btn subj-btn" onclick="setSubject('chemistry', this)">Chemistry (10)</button>
+      <button class="btn subj-btn" onclick="setSubject('maths', this)">Maths (13)</button>
+      <button class="btn subj-btn" onclick="setSubject('biology', this)">Biology (13)</button>
+    </div>
+
+    <div class="control-row">
+      <span class="control-label">Board:</span>
+      <button class="btn board-btn active" onclick="setBoard('all', this)">All Boards</button>
+      <button class="btn board-btn" onclick="setBoard('cbse', this)">CBSE</button>
+      <button class="btn board-btn" onclick="setBoard('gseb-en', this)">Gujarat Board (English Med.)</button>
+      <button class="btn board-btn" onclick="setBoard('gseb-gu', this)">Gujarat Board (Gujarati Med.)</button>
+    </div>
+  </div>
+
+  <div id="noResults" class="no-results">No matching chapters found. Try another keyword.</div>
+
+  <!-- PHYSICS -->
+  <div class="subject-section" data-subject="physics">
+    <div class="subject-header">
+      <span>1. PHYSICS — Digestive Physics <span class="code-badge">CBSE: 042 | GSEB: 054</span></span>
+      <span class="faculty">Harsh Sir &bull; Contact: 7041839783</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ch.</th>
+          <th>Chapter Title (English / ગુજરાતી)</th>
+          <th class="col-cbse">CBSE (042)</th>
+          <th class="col-gseb-en">GSEB 054 (Eng.)</th>
+          <th class="col-gseb-gu">GSEB 054 (Guj.)</th>
+        </tr>
+      </thead>
+      <tbody id="physicsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="subject-section" data-subject="chemistry">
+    <div class="subject-header">
+      <span>2. CHEMISTRY — The Reaction Hub <span class="code-badge">CBSE: 043 | GSEB: 052</span></span>
+      <span class="faculty">Jaydeep Sir &bull; Contact: 9537514909</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ch.</th>
+          <th>Chapter Title (English / ગુજરાતી)</th>
+          <th class="col-cbse">CBSE (043)</th>
+          <th class="col-gseb-en">GSEB 052 (Eng.)</th>
+          <th class="col-gseb-gu">GSEB 052 (Guj.)</th>
+        </tr>
+      </thead>
+      <tbody id="chemistryBody"></tbody>
+    </table>
+  </div>
+
+  <!-- MATHS -->
+  <div class="subject-section" data-subject="maths">
+    <div class="subject-header">
+      <span>3. MATHEMATICS — Maths PYQ Series <span class="code-badge">CBSE: 041 | GSEB: 050</span></span>
+      <span class="faculty">K.K. Sir-9427568010</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ch.</th>
+          <th>Chapter Title (English / ગુજરાતી)</th>
+          <th class="col-cbse">CBSE (041)</th>
+          <th class="col-gseb-en">GSEB 050 (Eng.)</th>
+          <th class="col-gseb-gu">GSEB 050 (Guj.)</th>
+        </tr>
+      </thead>
+      <tbody id="mathsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div class="subject-section" data-subject="biology">
+    <div class="subject-header">
+      <span>4. BIOLOGY — Biology PYQ Series <span class="code-badge">CBSE: 044 | GSEB: 056</span></span>
+      <span class="faculty">Sopan Sir-6355568019</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ch.</th>
+          <th>Chapter Title (English / ગુજરાતી)</th>
+          <th class="col-cbse">CBSE (044)</th>
+          <th class="col-gseb-en">GSEB 056 (Eng.)</th>
+          <th class="col-gseb-gu">GSEB 056 (Guj.)</th>
+        </tr>
+      </thead>
+      <tbody id="biologyBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer-box">
+    <span>Digital Resource Index</span>
+    <span>CBSE &amp; Gujarat Board (Class 12)</span>
+  </div>
+</div>
+
+<script>
+  // Format: [num, English Title, Gujarati Title, cbseLink, gsebEnLink, gsebGuLink]
+  // Google Drive PDF link "" ni andar paste karo. Khali rakho to "Soon" dekhase.
+  const catalog = {
+    physics: {
+      bodyId: "physicsBody",
+      chapters: [
+        ["01", "Electric Charges and Fields", "વિદ્યુતભારો અને ક્ષેત્રો", "https://drive.google.com/file/d/1EB5GmuwIn5xa-Y0ukXNo7as8-9Ujn9Ij/view?usp=drivesdk", "https://drive.google.com/file/d/1EZvLO1XROXZ-4ItmTJ9DxUzYS_wPbkXS/view?usp=drivesdk", "https://drive.google.com/file/d/1XL3NhbFn7p4lgIsGhdSuRxGd7uI9tTBR/view?usp=drivesdk"],
+        ["02", "Electrostatic Potential and Capacitance", "સ્થિત-વિદ્યુત સ્થિતિમાન અને કેપેસિટન્સ", "https://drive.google.com/file/d/1BdFyZ65bUS2IDUOH_rC57VApHsX-El4A/view?usp=drivesdk", "https://drive.google.com/file/d/1eo2ONC1YROd9085QWdnEiQ2t9Mu10unx/view?usp=drivesdk", "https://drive.google.com/file/d/1-dZR_swX0zrFlK5ptRR-M3EOS4jKTa8j/view?usp=drivesdk"],
+        ["03", "Current Electricity", "પ્રવાહ વિદ્યુત", "https://drive.google.com/file/d/1PdzRxODuRjQKrO7_6K_0z9YMYwpEIuGs/view?usp=drivesdk", "https://drive.google.com/file/d/132N2oyYSKEEkVpMpCSw1hDhIoePyxRrR/view?usp=drivesdk", "https://drive.google.com/file/d/1TI8RyIdrYlSdXgLzFpzswOIj91Ue5e7X/view?usp=drivesdk"],
+        ["04", "Moving Charges and Magnetism", "ગતિમાન વિદ્યુતભારો અને ચુંબકત્વ", "https://drive.google.com/file/d/1hhIXNlOUXxKERoKb20laYxhz7S6EPW3Z/view?usp=drivesdk", "https://drive.google.com/file/d/1OeLBGuEyIKiFTBpGHrgXdpiNWBeN0Qhk/view?usp=drivesdk", "https://drive.google.com/file/d/1CcIDQ8A0Bmfaq03jWJUO7OZu6ZlWQp8U/view?usp=drivesdk"],
+        ["05", "Magnetism and Matter", "ચુંબકત્વ અને દ્રવ્ય", "https://drive.google.com/file/d/1nrMb-8VrBjRcYGmPbn-FKfbAPPGESbsn/view?usp=drivesdk", "https://drive.google.com/file/d/1ShmxT9Ay42iQzh5xWzyNkmn1h5zK4n4z/view?usp=drivesdk", "https://drive.google.com/file/d/1cgy9noLdXBVq-v5cnpdSPFh5tiKaxBW5/view?usp=drivesdk"],
+        ["06", "Electromagnetic Induction", "વિદ્યુતચુંબકીય પ્રેરણ", "https://drive.google.com/file/d/1tUpvylTuG9X0FbkNQiH5jeGgy2snErbV/view?usp=drivesdk", "https://drive.google.com/file/d/1ysNa_jmZcejmbKpRbCyljDnUMwPFGbcq/view?usp=drivesdk", "https://drive.google.com/file/d/1MpdKL3J_FCp3ms-aqWxWiFw6YODg30eu/view?usp=drivesdk"],
+        ["07", "Alternating Current", "પ્રત્યાવર્તી પ્રવાહ", "https://drive.google.com/file/d/1R_nbAoDJTW8K9cP56BziVqlXNSzIbVR5/view?usp=drivesdk", "https://drive.google.com/file/d/1adgCZZCDA1bLmeL2fA31pzFut1FofQiA/view?usp=drivesdk", "https://drive.google.com/file/d/1XKIsrngXamqvJplOmgGsjDd_9v5BUgaF/view?usp=drivesdk"],
+        ["08", "Electromagnetic Waves", "વિદ્યુતચુંબકીય તરંગો", "https://drive.google.com/file/d/1xz3dfQRaVe54B1Vu-KPGBqcySyyDfcYT/view?usp=drivesdk", "https://drive.google.com/file/d/1SjMLkBXkLJwXDVBdnNEHAuSdOsoT8TfY/view?usp=drivesdk", "https://drive.google.com/file/d/1c2PSdqrVSJ-CiKzKFPBXn05ly5ZIhZaq/view?usp=drivesdk"],
+        ["09", "Ray Optics and Optical Instruments", "કિરણ પ્રકાશશાસ્ત્ર અને પ્રકાશીય ઉપકરણો", "https://drive.google.com/file/d/1xtAwBkAGjm94Ow9ZTtFrq5SM3qzD2cgq/view?usp=drivesdk", "https://drive.google.com/file/d/18dLCgpUIjqdJQYOzjlaI9-XUyJvp6Kr_/view?usp=drivesdk", "https://drive.google.com/file/d/19K3WmK2hDXNMZCDi7q9v2HCM1Ip_sP90/view?usp=drivesdk"],
+        ["10", "Wave Optics", "તરંગ પ્રકાશશાસ્ત્ર", "https://drive.google.com/file/d/12fPLJNwGz4_nBXvR-sY1kzsIhKMjKZwQ/view?usp=drivesdk", "https://drive.google.com/file/d/19kHj_iHlHwhKyjILMWZzOpJCn6wOfEuW/view?usp=drivesdk", "https://drive.google.com/file/d/1IkRknJLRR9mhCQwcPGvchIoHeN0t23YP/view?usp=drivesdk"],
+        ["11", "Dual Nature of Radiation and Matter", "વિકિરણ અને દ્રવ્યની દ્વૈત પ્રકૃતિ", "https://drive.google.com/file/d/1-4nKU4uSzA8tFISYm5JPQDUKNvQPp7Sj/view?usp=drivesdk", "https://drive.google.com/file/d/1DzdV3NJT3n4J7JvTOP-RupE0e8tiyGSl/view?usp=drivesdk", "https://drive.google.com/file/d/11OX2m_Rvq9Be41fnevKwzabTEUkvw8np/view?usp=drivesdk"],
+        ["12", "Atoms", "પરમાણુઓ", "https://drive.google.com/file/d/1ViV81v7tbegXEYSR_swXzMa9hhkghrL3/view?usp=drivesdk", "https://drive.google.com/file/d/1FQZCdiemu2CpRol-XQY7vQmk1XSntKZe/view?usp=drivesdk", "https://drive.google.com/file/d/1I06eI7U9v57k7t_qpxa7H8iGrnGEohve/view?usp=drivesdk"],
+        ["13", "Nuclei", "ન્યુક્લિયસ", "https://drive.google.com/file/d/19t7wUoZ7LASJym9Rm_utDbAsI8OUqAjv/view?usp=drivesdk", "https://drive.google.com/file/d/1kPhb1zQkYnyMvGD8VeD0R7kaiqWLHQRK/view?usp=drivesdk", "https://drive.google.com/file/d/1j6fCVZq2NDRY9jA_yOutTQYw1xNsUWJc/view?usp=drivesdk"],
+        ["14", "Semiconductor Electronics: Materials, Devices and Simple Circuits", "સેમિકંડક્ટર ઇલેક્ટ્રોનિક્સ: દ્રવ્યો, રચનાઓ અને સાદા પરિપથો", "https://drive.google.com/file/d/1Tzl9r9LBuwiHu5J7WcEsplC3yj6xdn2W/view?usp=drivesdk", "https://drive.google.com/file/d/1QXzGXlkG6JeKT2qxeRKlwOrdhJPO7tiG/view?usp=drivesdk", "https://drive.google.com/file/d/1qzwcyprajz_kGb3krxEa41L8V6YKND7I/view?usp=drivesdk"]
+      ]
+    },
+    chemistry: {
+      bodyId: "chemistryBody",
+      chapters: [
+        ["01", "Solutions", "દ્રાવણો", "https://drive.google.com/file/d/12B0_EJrC3Ys8qtzCNIuNjD8SdbH9yC4K/view?usp=drivesdk", "https://drive.google.com/file/d/1CD27-tPuUpTFNerbxytu7VbCukp8QJLz/view?usp=drivesdk", "https://drive.google.com/file/d/1_CJ4k2CXJclVCrZdwwRVu3lsVpFw6ugN/view?usp=drivesdk"],
+        ["02", "Electrochemistry", "વિદ્યુતરસાયણવિજ્ઞાન", "https://drive.google.com/file/d/11VDosITaueYN30EsFRZCYgobFol0kpNz/view?usp=drivesdk", "https://drive.google.com/file/d/1ZEhG3Wza8B2p5_cZ6NSONIrjMyz5T0sf/view?usp=drivesdk", "https://drive.google.com/file/d/1h_dtX3xOft5NNR-XRCZIxFA8KCgZRVpg/view?usp=drivesdk"],
+        ["03", "Chemical Kinetics", "રાસાયણિક ગતિકી", "https://drive.google.com/file/d/197XmmHFonmnedOgJuXOR7vX7jk9Wa5Em/view?usp=drivesdk", "https://drive.google.com/file/d/1R49eBcGzVNosRynlyD5vGjcvcgTQeQAr/view?usp=drivesdk", "https://drive.google.com/file/d/1SvwvTuKbphtS8kPXyhMDh2ASU1XmVUVC/view?usp=drivesdk"],
+        ["04", "The d- and f-Block Elements", "d- અને f-વિભાગના તત્વો", "https://drive.google.com/file/d/1kBRbU_46c_XOR1I9f35BqcXRyo16wK80/view?usp=drivesdk", "https://drive.google.com/file/d/14Xb1xKpUo1yTMH3aNi1j_zHUK-QDEnLU/view?usp=drivesdk", "https://drive.google.com/file/d/1d99qM2ur1fk8bHzAiTEq5swhI9i8TOtB/view?usp=drivesdk"],
+        ["05", "Coordination Compounds", "સવર્ગ સંયોજનો", "https://drive.google.com/file/d/122ZdwrzvhIsFMvFanQ-4mkDwk7e7jvEe/view?usp=drivesdk", "https://drive.google.com/file/d/1jAsL7o2604bUyndkdGLX2GCr9_aeNLkB/view?usp=drivesdk", "https://drive.google.com/file/d/1XqssJjcb1XBKBJctOFei55Iwg1SoOqJo/view?usp=drivesdk"],
+        ["06", "Haloalkanes and Haloarenes", "હેલોઆલ્કેન અને હેલોએરિન સંયોજનો", "https://drive.google.com/file/d/1DEQxra35F2JdEL5wMm1tqRuRIujB65__/view?usp=drivesdk", "https://drive.google.com/file/d/17FAi1L8pd5KUM2SZpqAJ0fCDlVTDB1_L/view?usp=drivesdk", "https://drive.google.com/file/d/1zy2t2a_i6xQQk2H0-PL1z5Q47VTi56vC/view?usp=drivesdk"],
+        ["07", "Alcohols, Phenols and Ethers", "આલ્કોહોલ, ફિનોલ અને ઇથર સંયોજનો", "https://drive.google.com/file/d/1z0KC5D6HFxdQV0kOKe0tIf3jQBklfMQx/view?usp=drivesdk", "https://drive.google.com/file/d/1r_zl8KFAIR3OpAcIgcLSzKZf_2BlEDGf/view?usp=drivesdk", "https://drive.google.com/file/d/1YV92xhWJiavu0aXjzL_Doymn7e05grhX/view?usp=drivesdk"],
+        ["08", "Aldehydes, Ketones and Carboxylic Acids", "આલ્ડિહાઇડ, કીટોન અને કાર્બોક્સિલિક ઍસિડ સંયોજનો", "https://drive.google.com/file/d/1de2z84BcuIWWhHdzcP6I76H3nOEYnWW0/view?usp=drivesdk", "https://drive.google.com/file/d/1xycKDg9X_EFAleMTsHhsRcmeJT_sUOFF/view?usp=drivesdk", "https://drive.google.com/file/d/1qg7G4P3h5EcHri2BDYubMI7QkRfqmZBj/view?usp=drivesdk"],
+        ["09", "Amines", "એમાઇન સંયોજનો", "https://drive.google.com/file/d/10BVn08qKZ-rC2z_kPWMdIb7wkVjQwmUz/view?usp=drivesdk", "https://drive.google.com/file/d/1Rmn0ybGOV3zPU09mqnL9wG0SKp4OgFFP/view?usp=drivesdk", "https://drive.google.com/file/d/1WzyCZ1Dcxbww4rLZij-XTSzmM4EdyvCq/view?usp=drivesdk"],
+        ["10", "Biomolecules", "જૈવિક અણુઓ", "https://drive.google.com/file/d/1YLBYuaKBOwWP_5Atq7SNo1XThMmlqK_i/view?usp=drivesdk", "https://drive.google.com/file/d/1793ExF4ERKHfkoSf80EsylAf2C_OHr4V/view?usp=drivesdk", "https://drive.google.com/file/d/14xwW8tV389H5Wp7FFiN6cMjhnrc6wuma/view?usp=drivesdk"]
+      ]
+    },
+    maths: {
+      bodyId: "mathsBody",
+      chapters: [
+        ["01", "Relations and Functions", "સંબંધ અને વિધેય", "https://drive.google.com/file/d/1RS21IavYofqlwu5LsONa8jsTrYGo8ZiH/view?usp=drivesdk", "https://drive.google.com/file/d/1FpGWYBt673cIxk2e_lBLBCFM0FptqpCv/view?usp=drivesdk", ""],
+        ["02", "Inverse Trigonometric Functions", "ત્રિકોણમિતીય પ્રતિવિધેયો", "https://drive.google.com/file/d/1xE77Sq_rkvDweaMI9BVtIPRqmGJ75S0b/view?usp=drivesdk", "https://drive.google.com/file/d/1PKFsK3YVgZXTGXHQL35WwP7paaeWWyFp/view?usp=drivesdk", ""],
+        ["03", "Matrices", "શ્રેણિક", "https://drive.google.com/file/d/1BAIFW-p_FTCvUV8WKU5ApcXhy7aay93f/view?usp=drivesdk", "https://drive.google.com/file/d/1hDcmEA8hw7Eaw_Q-b7BlJonCVuIqSbsJ/view?usp=drivesdk", ""],
+        ["04", "Determinants", "નિશ્ચાયક", "https://drive.google.com/file/d/16xkDw-X-d3053i0kXe2X94Gcb0yIPFfP/view?usp=drivesdk", "https://drive.google.com/drive/u/1/folders/1vu_0yROCsnfuLzM4769eGUlLkmXhx81n", ""],
+        ["05", "Continuity and Differentiability", "સાતત્ય અને વિકલનીયતા", "https://drive.google.com/file/d/1lp9wW31V33w9QmsOWL2ST8e-Mkt0nIXq/view?usp=drivesdk", "https://drive.google.com/file/d/10HLtVko2hch2sAmfTtdTklPMDtK8XYtd/view?usp=drivesdk", ""],
+        ["06", "Application of Derivatives", "વિકલિતના ઉપયોગો", "https://drive.google.com/file/d/1EsY2uPkht9NY8d5fqLqJzgECHlRWJdr9/view?usp=drivesdk", "https://drive.google.com/file/d/1o7ycNyVseBJ1xXnK2ynzXWsEjjyUa6kq/view?usp=drivesdk", ""],
+        ["07", "Integrals", "સંકલન", "https://drive.google.com/file/d/1nE5095WZAgfighotRW4WzOn-L0siJ6dq/view?usp=drivesdk", "https://drive.google.com/file/d/1Jw7_LgMphDRgTp2grEfAdiB96-cDLl_g/view?usp=drivesdk", ""],
+        ["08", "Application of Integrals", "સંકલનના ઉપયોગો", "https://drive.google.com/file/d/1JTkRn2PcrbUHYnLhxukmsd678g-mc1gD/view?usp=drivesdk", "https://drive.google.com/file/d/1R1FSooP_Ul7-5H7zxxWUVHomLcpECJH8/view?usp=drivesdk", ""],
+        ["09", "Differential Equations", "વિકલ સમીકરણો", "https://drive.google.com/file/d/1HkTQpJCtUU_F1Qg6yO0lrx-K4GNxuxGP/view?usp=drivesdk", "https://drive.google.com/file/d/1-kHPzowkRBLhXgi9VY3uxBgfL6ug_0Cp/view?usp=drivesdk", ""],
+        ["10", "Vector Algebra", "સદિશ બીજગણિત", "https://drive.google.com/file/d/1JKVW96becWDv_1A_L8Q1WfgORMUIgTE1/view?usp=drivesdk", "https://drive.google.com/file/d/1iXg688e66m1zcY4uHhiRcpLnShGaWJ9c/view?usp=drivesdk", ""],
+        ["11", "Three Dimensional Geometry", "ત્રિપરિમાણીય ભૂમિતિ", "https://drive.google.com/file/d/1yrM2K8WW7Me9Ka92TuepCmhZf7jW4lJj/view?usp=drivesdk", "https://drive.google.com/file/d/1pkqGErpjDIA_y-dtpgMKZOAib3jZidjk/view?usp=drivesdk", ""],
+        ["12", "Linear Programming", "સુરેખ આયોજન", "https://drive.google.com/file/d/1vwdfcsjRPleQKS3G-cuyOxbtLaAxX3bR/view?usp=drivesdk", "https://drive.google.com/file/d/1SwRMyn3Jn8FqcSrsGAxGNbDLd2JzN5_5/view?usp=drivesdk", ""],
+        ["13", "Probability", "સંભાવના", "https://drive.google.com/file/d/1kh8QxwizACm8iG2D-W8jvzfd2jpoUOUu/view?usp=drivesdk", "https://drive.google.com/file/d/1QvTBM5TtF_iqE23VqDPLrw_AhSGwO1n-/view?usp=drivesdk", ""]
+      ]
+    },
+    biology: {
+      bodyId: "biologyBody",
+      chapters: [
+        ["01", "Sexual Reproduction in Flowering Plants", "સપુષ્પી વનસ્પતિઓમાં લિંગી પ્રજનન", "https://drive.google.com/file/d/16yFevpDU9ONSnl3RIQIgXwugmr98R0sT/view?usp=drivesdk", "https://drive.google.com/file/d/1sJ_5XWEAeDU9jc2hD7nbB5_5uVx0usQ8/view?usp=drivesdk", "https://drive.google.com/file/d/1xH0xnIxswXO0VZod5x_UGGFwJINVGYTl/view?usp=drivesdk"],
+        ["02", "Human Reproduction", "માનવ પ્રજનન", "https://drive.google.com/file/d/1YKGA_iHMxa8heQX8ykuhLC3aLmvkFQfo/view?usp=drivesdk", "https://drive.google.com/file/d/1sFKYNlpXU9xc-3sgU_meKrbFm6v05Fmf/view?usp=drivesdk", "https://drive.google.com/file/d/1GPEwDMdZTnmKVSqR18b1_McxFHUuZnvp/view?usp=drivesdk"],
+        ["03", "Reproductive Health", "પ્રાજનનિક સ્વાસ્થ્ય", "https://drive.google.com/file/d/1nkOQOppt4FFDgovfj44PzoBxdLY9Wx2v/view?usp=drivesdk", "https://drive.google.com/file/d/17bL1JEAiSTntuyxUsW9m1fnuYbCOaXmt/view?usp=drivesdk", "https://drive.google.com/file/d/1Wa7bc76FPczTtzysqoP1g-td7hie0-2y/view?usp=drivesdk"],
+        ["04", "Principles of Inheritance and Variation", "આનુવંશિકતા અને ભિન્નતાના સિદ્ધાંતો", "https://drive.google.com/file/d/1G-1Z1Kl4ELoSG8J8WcVD9dkhEbsRd_3M/view?usp=drivesdk", "https://drive.google.com/file/d/1OwFk_Yb8P8WGX6M8FXINGrgdHv1eB3f5/view?usp=drivesdk", "https://drive.google.com/file/d/15TQLf7AYFBzUlNoLjApfz0RtWwklwNzg/view?usp=drivesdk"],
+        ["05", "Molecular Basis of Inheritance", "આનુવંશિકતાનો આણ્વિય આધાર", "https://drive.google.com/file/d/1V6eKxhW3wOg4-pA9IzsRT0yKwA0pwaHn/view?usp=drivesdk", "https://drive.google.com/file/d/1YdE4AprzLG0QMmXqY9hvHFwli14wx_SX/view?usp=drivesdk", "https://drive.google.com/file/d/1TEsMEYsVRo8SUj-p9LZfZA1HLEwZHE5P/view?usp=drivesdk"],
+        ["06", "Evolution", "ઉદ્વિકાસ", "https://drive.google.com/file/d/1p_AN9AK7cG-PKT_hyKaFkeIemeas1K1X/view?usp=drivesdk", "https://drive.google.com/file/d/1sXcnMDW8Cvl_3N35wu7t9V22eky2akeU/view?usp=drivesdk", "https://drive.google.com/file/d/16FlBVucUr_AC_VNPsI9MVfg9Df11OuWd/view?usp=drivesdk"],
+        ["07", "Human Health and Disease", "માનવ સ્વાસ્થ્ય અને રોગો", "https://drive.google.com/file/d/1mAPXQmM-mNwlbNe2Pe-Wtt1_6gG-u6tI/view?usp=drivesdk", "https://drive.google.com/file/d/1L9yr9Plqh02PoiqFzS-9WSobnW_o8zO7/view?usp=drivesdk", "https://drive.google.com/file/d/142t3kggXdinF8IUKoLNqiOVYIMDKtjA5/view?usp=drivesdk"],
+        ["08", "Microbes in Human Welfare", "માનવ-કલ્યાણમાં સૂક્ષ્મજીવો", "https://drive.google.com/file/d/111hfWWCeCPa6CVUgpNXz3rQtFm-pLrPZ/view?usp=drivesdk", "https://drive.google.com/file/d/11iA-GIRGgRtRPXXb6q27RTsWHQqnGdd7/view?usp=drivesdk", "https://drive.google.com/file/d/1amzDWzTQ74zRhASirnYG9xY20ohq35H2/view?usp=drivesdk"],
+        ["09", "Biotechnology: Principles and Processes", "બાયોટેકનોલોજી: સિદ્ધાંતો અને પ્રક્રિયાઓ", "https://drive.google.com/file/d/10onJrjLOj1guxyzo-KWeh7ionZx4qQlY/view?usp=drivesdk", "https://drive.google.com/file/d/1ZioMUz_ogTiPKZAS6uajn0pnbqzSHNcw/view?usp=drivesdk", "https://drive.google.com/file/d/1BdFx5JK3gHZSTH5eu9c9IzRtKMc1k2pi/view?usp=drivesdk"],
+        ["10", "Biotechnology and its Applications", "બાયોટેકનોલોજી અને તેના પ્રયોજનો", "https://drive.google.com/file/d/1oXDMbhJ5_LSruqEz8WBh08rcz1W23ryu/view?usp=drivesdk", "https://drive.google.com/file/d/1S70vELx8-eu1vrAiTLm_vITAw4Cz8ROj/view?usp=drivesdk", "https://drive.google.com/file/d/1FTaISNh6Ch99EDsgtpId2Jn5i4__3KsV/view?usp=drivesdk"],
+        ["11", "Organisms and Populations", "સજીવો અને વસ્તી", "https://drive.google.com/file/d/1hvmxEf0J-u-_Yfl31F9jhesr8aYTf3fl/view?usp=drivesdk", "https://drive.google.com/file/d/1rSz9azgD5vZkJqwN1SUW0dHJ-fmAplTf/view?usp=drivesdk", "https://drive.google.com/file/d/1QYqTbUgd0olwemGaO6gyWfmb5b39vLOc/view?usp=drivesdk"],
+        ["12", "Ecosystem", "નિવસનતંત્ર", "https://drive.google.com/file/d/18ilUrSO2SJsyBP7cMJvd-WqJUGw6aUMF/view?usp=drivesdk", "https://drive.google.com/file/d/1W3RsTUwO1v-s-hsJPbQdmUXkkHgQyryf/view?usp=drivesdk", "https://drive.google.com/file/d/1DWXSMqg7mearw-IeUD64MGlGPVCKng-f/view?usp=drivesdk"],
+        ["13", "Biodiversity and Conservation", "જૈવવિવિધતા અને સંરક્ષણ", "https://drive.google.com/file/d/1I1gEIw5cSWJF-UBriMeed8hojzNaKEf4/view?usp=drivesdk", "https://drive.google.com/file/d/1dOLbjOxyyZ46TaRjt8txhudpJ1Buc5XZ/view?usp=drivesdk", "https://drive.google.com/file/d/1lLFlduWHvWR6ifrMHvjN6vxQlbr9Cl0F/view?usp=drivesdk"]
+      ]
+    }
+  };
+
+  function makeButton(url, label, cssClass) {
+    if (url && url.trim() !== "") {
+      return `<a class="file-link ${cssClass}" href="${url.trim()}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    }
+    return `<span class="btn-soon">Soon</span>`;
+  }
+
+  function buildTables() {
+    Object.keys(catalog).forEach(key => {
+      const sub = catalog[key];
+      const tbody = document.getElementById(sub.bodyId);
+      let rows = "";
+
+      sub.chapters.forEach(([num, titleEn, titleGu, cbseUrl, gsebEnUrl, gsebGuUrl]) => {
+        rows += `
+          <tr data-search="${num} ${titleEn.toLowerCase()} ${titleGu.toLowerCase()} ${key}">
+            <td class="col-no">${num}</td>
+            <td class="col-title">
+              ${titleEn}
+              <span class="gu-title">${titleGu}</span>
+            </td>
+            <td class="col-link col-cbse">${makeButton(cbseUrl, "PDF View", "")}</td>
+            <td class="col-link col-gseb-en">${makeButton(gsebEnUrl, "PDF View", "gseb-en")}</td>
+            <td class="col-link col-gseb-gu">${makeButton(gsebGuUrl, "PDF View", "gseb-gu")}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = rows;
+    });
+  }
+
+  let activeSubject = 'all';
+  let activeBoard = 'all';
+
+  function setSubject(subj, btn) {
+    activeSubject = subj;
+    document.querySelectorAll('.subj-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyAllFilters();
+  }
+
+  function setBoard(board, btn) {
+    activeBoard = board;
+    document.querySelectorAll('.board-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cols = ['cbse', 'gseb-en', 'gseb-gu'];
+    cols.forEach(c => {
+      const show = (activeBoard === 'all' || activeBoard === c);
+      document.querySelectorAll(`.col-${c}`).forEach(el => {
+        el.style.display = show ? '' : 'none';
+      });
+    });
+
+    applyAllFilters();
+  }
+
+  function applyAllFilters() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    let totalVisible = 0;
+
+    document.querySelectorAll('.subject-section').forEach(sec => {
+      const secSubj = sec.getAttribute('data-subject');
+      if (activeSubject !== 'all' && secSubj !== activeSubject) {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      let visibleInSec = 0;
+      sec.querySelectorAll('tbody tr').forEach(row => {
+        const text = row.getAttribute('data-search') || '';
+        if (query === '' || text.includes(query)) {
+          row.classList.remove('hidden-row');
+          visibleInSec++;
+          totalVisible++;
+        } else {
+          row.classList.add('hidden-row');
+        }
+      });
+
+      if (visibleInSec > 0) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('statsBadge').textContent = `Showing: ${totalVisible} Chapters`;
+    document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+  }
+
+  buildTables();
+</script>
+
+</body>
+</html>
